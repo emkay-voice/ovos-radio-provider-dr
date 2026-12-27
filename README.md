@@ -15,7 +15,7 @@ This is an alpha. It is not made or approved by DR.
 
 ## You turn it on yourself
 
-Install it, and then turn it on in the control panel under *Music → Radio → Providers*. It is off until you do, because there is
+Install it, and then turn it on in the control panel under *Library → Radio → Providers*. It is off until you do, because there is
 something to judge first:
 
 DR's guide is public, and anybody can read it on [dr.dk/lyd](https://www.dr.dk/lyd). But that isn't the same as free to use.
