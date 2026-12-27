@@ -96,6 +96,7 @@ class DRProvider(RadioProvider):
     why = "Programme times and titles from DR's public pages, for the household's own use, and recordings from DR's podcast feeds."
     terms = json.loads((Path(__file__).parent / "terms.json").read_text(encoding="utf-8"))
     days = 1
+    browser = False
     get = staticmethod(lambda address: fetch(address, **AGENT).decode("utf-8", "replace"))
 
     def __init__(self, *args, **kwargs):

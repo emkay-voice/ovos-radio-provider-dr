@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-radio-provider-dr"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Danmarks Radio for ovos-skill-radio: P1 to P8 with their programmes a week ahead, and the newest recordings. Off until you have read DR's terms and turn it on."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "ovos-skill-radio>=0.1.0a1",
+    "ovos-skill-radio>=0.1.0a4",
     "ovos-broadcast-guide>=0.1.0a1",
 ]
 
