@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 from ovos_radio_provider_dr import STATIONS, DRProvider, feed_name, read_feed, read_guide
-from ovos_skill_radio.provider import fits
+from ovos_media_provider_radio.provider import fits
 
 LANGS = ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL", "pt-BR", "pt-PT", "sv-SE"]
 

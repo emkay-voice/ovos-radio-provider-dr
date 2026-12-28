@@ -1,7 +1,10 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-dr/main/icon.png' card_color='#880E4F' width='50' height='50' style='vertical-align:bottom'/> DR's radio
 
-Danmarks Radio for [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio): P1 to P8 with their programmes for the coming
+Danmarks Radio for
+[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): P1 to P8 with their programmes for the coming
 week, and the newest recordings. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the stations play without it.
 
 This is an alpha. It is not made or approved by DR.
 
@@ -35,7 +38,7 @@ some days after it was on the radio.
 
 ## Without the control panel
 
-This provider is turned on in the radio skill's settings, `~/.config/mycroft/skills/ovos-skill-radio.emkay-voice/settings.json`,
+This provider is turned on in the radio's settings, `~/.config/mycroft/media_providers/radio.json`,
 by its name `dr` in `accepted`. It has no other settings.
 
 First read [DR's terms](https://www.dr.dk/om-dr/vilkaar-paa-drdk) and [You turn it on yourself](#you-turn-it-on-yourself) above.
@@ -47,7 +50,7 @@ Turning it on means you have read and accept them:
 }
 ```
 
-OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep the rest. If there already is
+Make the file if it isn't there. If it is, add your line inside its `{ }` and keep the rest. If there already is
 an `accepted`, add the name to its list. Restart OpenVoiceOS afterwards. Take the name out of the list to turn it off again.
 
 ## Stations

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Danmarks Radio for ovos-skill-radio: P1 to P8 with their programmes, a week ahead, and the newest recordings.
+"""Danmarks Radio for ovos-media-provider-radio: P1 to P8 with their programmes, a week ahead, and the newest recordings.
 
 The programmes are read from DR's public pages (dr.dk/lyd/oversigt/<day>), one page a day with every station on it, and the
 recordings from DR's open podcast feeds. DR reserves its rights to what is on its pages, so this provider is off until the
@@ -26,7 +26,7 @@ import re
 from pathlib import Path
 
 from ovos_broadcast_guide import sure
-from ovos_skill_radio.provider import Programme, RadioProvider, Station, fetch
+from ovos_media_provider_radio.provider import Programme, RadioProvider, Station, fetch
 
 GUIDE = "https://www.dr.dk/lyd/oversigt/{day}"
 FEED = "https://api.dr.dk/podcasts/v1/feeds/{name}"
