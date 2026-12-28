@@ -1,0 +1,20 @@
+{
+ "skill_id": "ovos-radio-provider-dr.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-radio-provider-dr",
+ "package_name": "ovos-radio-provider-dr",
+ "pip_spec": "ovos-radio-provider-dr",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Danmarks Radio",
+ "description": "Da P1 à P8 da Danmarks Radio, na Dinamarca, com os seus programas e as gravações mais recentes.",
+ "examples": [
+  "toca P1",
+  "o que está a dar na P1"
+ ],
+ "tags": [
+  "emkay",
+  "radio",
+  "radio guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-dr/main/icon.png"
+}
