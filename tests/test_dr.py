@@ -55,11 +55,17 @@ def test_the_newest_recording():
         return pages[address]
     p = DRProvider()
     p.get, p.series = get, {"Det gode program": SERIES["presentationUrl"]}
-    assert (found := p.latest("det gode program", "da-DK")).title == "Om tid & rum" and found.url == "https://api.dr.dk/a.mp3?x=1&y=2"
-    assert p.latest("genstart", "da-DK").title == "Om tid & rum" and p.latest("ukendt", "da-DK") is None
+    assert (found := p.recordings("det gode program", "da-DK")[0]).title == "Om tid & rum" and found.url == "https://api.dr.dk/a.mp3?x=1&y=2"
+    assert p.recordings("genstart", "da-DK")[0].title == "Om tid & rum" and p.recordings("ukendt", "da-DK") == []
     del pages[SERIES["presentationUrl"]]          # a browser can't read the page, and the name alone isn't the feed's
-    assert p.latest("det gode program", "da-DK") is None
-    assert read_feed("<rss/>") is None
+    assert p.recordings("det gode program", "da-DK") == []
+    assert read_feed("<rss/>") == []
+
+
+def test_when_a_recording_was_sent():
+    item = '<item><title>{}</title><pubDate>{}</pubDate><enclosure url="https://api.dr.dk/{}.mp3"/></item>'
+    found = read_feed(item.format("Old", "Tue, 22 Dec 2026 03:00:00 +0100", "a") + item.format("New", "Wed, 23 Dec 2026 03:00:00 +0100", "b"))
+    assert [(p.title, p.start) for p in found] == [("New", 1797991200), ("Old", 1797904800)]
 
 
 def test_feed_names():

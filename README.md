@@ -2,7 +2,7 @@
 
 Danmarks Radio for
 [ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): P1 to P8 with their programmes for the coming
-week, and the newest recordings. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+week, and recordings of those that are podcasts too. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
 To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the stations play without it.
 
@@ -13,7 +13,7 @@ This is an alpha. It is not made or approved by DR.
 - "Hvad er der på P1?", "hvad er der på P1 klokken 20?"
 - "Hvornår er der Brinkmanns briks?"
 - "Hvad er der i radioen i aften?"
-- "Spil den seneste udgave af Brinkmanns briks"
+- "Spil den seneste udgave af Genstart", "spil Genstart fra den 23. december", "spil P1 Morgen fra i går"
 - "Spil P4 Fyn"
 
 ## You turn it on yourself
@@ -34,7 +34,7 @@ Whether that is all right for you is yours to judge. We are not lawyers, and thi
 used like this, please open an issue.
 
 **The recordings** come from DR's open podcast feeds, which DR's terms let you use on your own private pages. An episode often comes there
-some days after it was on the radio.
+some days after it was on the radio, or never: some programmes have only old ones there, so the day an episode was sent is shown with it.
 
 ## Without the control panel
 

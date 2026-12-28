@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Danmarks Radio for ovos-media-provider-radio: P1 to P8 with their programmes, a week ahead, and the newest recordings.
+"""Danmarks Radio for ovos-media-provider-radio: P1 to P8 with their programmes, a week ahead, and recordings.
 
 The programmes are read from DR's public pages (dr.dk/lyd/oversigt/<day>), one page a day with every station on it, and the
 recordings from DR's open podcast feeds. DR reserves its rights to what is on its pages, so this provider is off until the
@@ -23,6 +23,7 @@ import datetime
 import html
 import json
 import re
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from ovos_broadcast_guide import sure
@@ -82,13 +83,15 @@ def feed_name(words):
 
 
 def read_feed(text):
-    """The newest recording in a podcast feed; not a teaser for the next one."""
+    """The recordings in a podcast feed, the newest first; not the teasers for the next one."""
+    found = []
     for item in re.findall(r"<item>(.*?)</item>", text, re.S):
         url, title = re.search(r'<enclosure[^>]*url="([^"]+)"', item), re.search(r"<title>(.*?)</title>", item, re.S)
         title = html.unescape(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", title[1], flags=re.S)).strip() if title else ""
         if url and title and not re.match(r"(teaser|trailer)\b", title, re.I):
-            return Programme(0, title, url=html.unescape(url[1]))
-    return None
+            sent = re.search(r"<pubDate>(.*?)</pubDate>", item)
+            found.append(Programme(int(parsedate_to_datetime(sent[1]).timestamp()) if sent else 0, title, url=html.unescape(url[1])))
+    return sorted(found, key=lambda p: -p.start)
 
 
 class DRProvider(RadioProvider):
@@ -128,11 +131,11 @@ class DRProvider(RadioProvider):
         name = feed_name(known if known and sure(words, known) >= 0.7 else words)
         return FEED.format(name=name) if name else ""
 
-    def latest(self, words, lang):
+    def recordings(self, words, lang):
         address = self._feed(words)
         try:
-            return read_feed(self.get(address)) if address.startswith("https://api.dr.dk/") else None
+            return read_feed(self.get(address)) if address.startswith("https://api.dr.dk/") else []
         except Exception as e:  # noqa: BLE001
             if getattr(getattr(e, "response", None), "status_code", None) == 404:
-                return None                      # no feed of that name
+                return []                        # no feed of that name
             raise
