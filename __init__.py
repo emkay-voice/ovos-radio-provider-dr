@@ -90,7 +90,8 @@ def read_feed(text):
         title = html.unescape(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", title[1], flags=re.S)).strip() if title else ""
         if url and title and not re.match(r"(teaser|trailer)\b", title, re.I):
             sent = re.search(r"<pubDate>(.*?)</pubDate>", item)
-            found.append(Programme(int(parsedate_to_datetime(sent[1]).timestamp()) if sent else 0, title, url=html.unescape(url[1])))
+            sent = parsedate_to_datetime(sent[1]) if sent else None
+            found.append(Programme(int(sent.timestamp()) if sent else 0, title, url=html.unescape(url[1]), day=sent.date() if sent else None))
     return sorted(found, key=lambda p: -p.start)
 
 
@@ -131,7 +132,7 @@ class DRProvider(RadioProvider):
         name = feed_name(known if known and sure(words, known) >= 0.7 else words)
         return FEED.format(name=name) if name else ""
 
-    def recordings(self, words, lang):
+    def recordings(self, words, lang, day=None):
         address = self._feed(words)
         try:
             return read_feed(self.get(address)) if address.startswith("https://api.dr.dk/") else []
