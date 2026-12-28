@@ -33,6 +33,23 @@ used like this, please open an issue.
 **The recordings** come from DR's open podcast feeds, which DR's terms let you use on your own private pages. An episode often comes there
 some days after it was on the radio.
 
+## Without the control panel
+
+This provider is turned on in the radio skill's settings, `~/.config/mycroft/skills/ovos-skill-radio.emkay-voice/settings.json`,
+by its name `dr` in `accepted`. It has no other settings.
+
+First read [DR's terms](https://www.dr.dk/om-dr/vilkaar-paa-drdk) and [You turn it on yourself](#you-turn-it-on-yourself) above.
+Turning it on means you have read and accept them:
+
+```json
+{
+  "accepted": ["dr"]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep the rest. If there already is
+an `accepted`, add the name to its list. Restart OpenVoiceOS afterwards. Take the name out of the list to turn it off again.
+
 ## Stations
 
 P1, P2, P3, P6 Beat and P8 Jazz are in "what is on the radio". The ten regions of P4 and P5 can be asked for by name, "P4 Fyn", and
